@@ -1,0 +1,9 @@
+# Build directories
+build/
+dist/
+
+# Python virtual environment
+venv/
+
+# PyInstaller spec files
+*.spec
