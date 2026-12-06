@@ -13,6 +13,6 @@ data = json.dumps({
 }).encode()
 
 salt = os.urandom(16)
-token = Fernet(key_from(getpass.getpass("보관 암호: "), salt)).encrypt(data)
+token = Fernet(key_from(getpass.getpass("save password: "), salt)).encrypt(data)
 print(base64.b64encode(salt + token).decode())
 input("enter to exit")
