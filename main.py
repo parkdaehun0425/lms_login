@@ -28,8 +28,9 @@ def main():
     print("running...")
     
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
-        page = browser.new_page()
+        browser = p.chromium.launch(headless=False, args=["--start-maximized"])
+        page = browser.new_context(no_viewport=True).new_page()
+
         page.goto(LOGIN_URL)
 
         page.fill("#userId", data["id"])
